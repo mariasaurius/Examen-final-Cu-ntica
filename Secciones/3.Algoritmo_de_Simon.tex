@@ -117,7 +117,7 @@ Cada valor de $f$ aparece exactamente dos veces en la tabla. El programa comprue
 Un período de $f$ es una cadena $s \in \{0,1\}^3$ tal que $f(x \oplus s) = f(x)$ para toda entrada $x$, donde $\oplus$ denota la suma bit a bit módulo dos. ¿Cuál es el período no nulo de esta función? Si las mediciones no bastan para determinar el período, repita la simulación y acumule los resultados. Plantee y resuelva las ecuaciones que obtiene de sus mediciones y justifique por qué determinan un único $s \neq 000$.
 \end{enunciado}
 
-Sea $s = s_1 s_2 s_3$ el período no nulo y sea $q = q_1 q_2 q_3$ una cadena medida. Se denota por $q \cdot s$ el producto punto módulo dos, $q \cdot s = q_1 s_1 + q_2 s_2 + q_3 s_3 \pmod{2}$. En el algoritmo de Simon toda cadena medida cumple $q \cdot s = 0$. En efecto, después de las primeras Hadamard y de la consulta el estado del registro es $\frac{1}{\sqrt{8}} \sum_{x} \ket{x} \ket{f(x)}$, y las segundas Hadamard llevan cada $\ket{x}$ a $\frac{1}{\sqrt{8}} \sum_{q} (-1)^{q \cdot x} \ket{q}$. Cada valor de $f$ se alcanza exactamente en dos entradas, $x$ y $x \oplus s$, que aportan al mismo ket $\ket{q} \ket{f(x)}$. Como $q \cdot (x \oplus s) = q \cdot x + q \cdot s \pmod{2}$, la amplitud de ese ket es
+Sea $s = s_1 s_2 s_3$ el período no nulo y sea $q = q_1 q_2 q_3$ una cadena medida. Se denota por $q \cdot s$ el producto punto módulo dos, $q \cdot s = q_1 s_1 + q_2 s_2 + q_3 s_3 \pmod{2}$. En el algoritmo de Simon toda cadena medida cumple $q \cdot s = 0$. En efecto, después de las primeras Hadamard y de la consulta el estado del registro es $\frac{1}{\sqrt{8}} \sum_{x} \ket{x} \ket{f(x)}$, y las segundas Hadamard llevan cada $\ket{x}$ a $\frac{1}{\sqrt{8}} \sum_{q} (-1)^{q \cdot x} \ket{q}$, donde las sumas recorren las ocho cadenas de tres bits y $q \cdot x$ es el producto punto de $q$ con $x$. Por la tabla del numeral 1, cada valor de $f$ se alcanza exactamente en dos entradas; como $s$ es un período no nulo, esas dos entradas son $x$ y $x \oplus s$, que aportan al mismo ket $\ket{q} \ket{f(x)}$. Como $q \cdot (x \oplus s) = q \cdot x + q \cdot s \pmod{2}$, la amplitud de ese ket es
 \[
 \frac{1}{8} \left[ (-1)^{q \cdot x} + (-1)^{q \cdot (x \oplus s)} \right] = \frac{(-1)^{q \cdot x}}{8} \left[ 1 + (-1)^{q \cdot s} \right].
 \]
@@ -147,4 +147,4 @@ Las mediciones bastaron para determinar el período y no fue necesario repetir l
 
 El siguiente es el contenido del archivo \texttt{codigo/simon.py}. Al ejecutarlo se imprimen el circuito, los valores de $f$ leídos del oráculo, las frecuencias del Cuadro~\ref{tab:frecuencias}, las ecuaciones y el período.
 
-\lstinputlisting[style=Python, basicstyle=\fontsize{9.5}{13}\ttfamily\selectfont]{codigo/simon.py}
+\lstinputlisting[style=Python, basicstyle=\fontsize{9}{12}\ttfamily\selectfont]{codigo/simon.py}
