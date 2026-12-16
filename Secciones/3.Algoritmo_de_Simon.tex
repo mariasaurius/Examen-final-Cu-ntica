@@ -1,0 +1,150 @@
+% ============================================================
+% PUNTO 3. Algoritmo de Simon
+%
+% Oráculo U_f del enunciado, de izquierda a derecha. Son seis CNOT:
+%   1. control x1, objetivo z1
+%   2. control x2, objetivo z1
+%   3. control x3, objetivo z2
+%   4. control x1, objetivo z3
+%   5. control x2, objetivo z3
+%   6. control x3, objetivo z3
+%
+% Qiskit escribe el bit clásico 0 a la DERECHA de cada cadena. El examen
+% pide las cadenas en el orden x1 x2 x3 (de arriba abajo), así que el
+% programa invierte cada cadena antes de reportarla.
+%
+% Los números de este punto salen de correr codigo/simon.py (semilla 2026,
+% 1024 disparos); quedan guardados en resultados/simon_frecuencias.json.
+% Si se cambia la semilla o los disparos hay que actualizar el Cuadro.
+% ============================================================
+
+\begin{enunciado}
+Implemente el circuito en Qiskit y ejecútelo en un simulador ideal. Las seis líneas comienzan en $\ket{0}$. Cada $M$ indica una medición en la base computacional.
+
+\begin{center}
+\begin{tikzpicture}[circuito]
+  % Líneas: x1, x2, x3 arriba; z1, z2, z3 abajo
+  \foreach \y/\nombre in {3.0/x_1, 2.4/x_2, 1.8/x_3, 1.2/z_1, 0.6/z_2, 0/z_3} {
+    \draw (0,\y) -- (10.9,\y);
+    \node[left] at (0,\y) {$\nombre$};
+  }
+  % Hadamard iniciales
+  \foreach \y in {3.0, 2.4, 1.8} { \compuerta{0.6}{\y}{H} }
+  % Oráculo U_f, entre las dos líneas punteadas
+  \draw[dashed] (1.4,-0.35) -- (1.4,3.35);
+  \draw[dashed] (8.3,-0.35) -- (8.3,3.35);
+  \node[above] at (4.85,3.35) {$U_f$};
+  \compuertaCNOT{2.05}{3.0}{1.2}
+  \compuertaCNOT{3.15}{2.4}{1.2}
+  \compuertaCNOT{4.30}{1.8}{0.6}
+  \compuertaCNOT{5.40}{3.0}{0}
+  \compuertaCNOT{6.55}{2.4}{0}
+  \compuertaCNOT{7.65}{1.8}{0}
+  % Hadamard finales y mediciones
+  \foreach \y in {3.0, 2.4, 1.8} {
+    \compuerta{9.1}{\y}{H}
+    \compuerta{10.2}{\y}{M}
+  }
+\end{tikzpicture}
+\end{center}
+
+Entregue el código y las frecuencias observadas. Escriba cada cadena medida en el orden de las tres líneas superiores, de arriba abajo.
+\end{enunciado}
+
+% ------------------------------------------------------------
+\subsection*{Implementación y frecuencias observadas}
+% ------------------------------------------------------------
+
+El circuito se implementó en Qiskit en el archivo \texttt{codigo/simon.py}, que se incluye completo al final de este punto. El qubit $i$ de Qiskit corresponde a la línea $i$ del diagrama, contada desde arriba y empezando en cero: los qubits $0$, $1$ y $2$ son $x_1$, $x_2$ y $x_3$, y los qubits $3$, $4$ y $5$ son $z_1$, $z_2$ y $z_3$. La función \texttt{oraculo} construye $U_f$ con las seis CNOT del diagrama, en el mismo orden, y la devuelve como una sola puerta. La función \texttt{circuito\_simon} aplica una Hadamard a cada línea de entrada, hace una consulta a $U_f$, aplica de nuevo las Hadamard y mide $x_1$, $x_2$ y $x_3$ en la base computacional.
+
+Las mediciones de $x_1$, $x_2$ y $x_3$ se guardan en los bits clásicos $0$, $1$ y $2$. Qiskit escribe cada cadena con el bit clásico $0$ a la derecha, es decir, en el orden $x_3 x_2 x_1$. Por eso la función \texttt{ejecutar} invierte cada cadena antes de devolverla, y todas las cadenas que aparecen en este punto están escritas en el orden $x_1 x_2 x_3$, que es el de las tres líneas superiores del diagrama de arriba abajo.
+
+El circuito se ejecutó en el simulador ideal \texttt{AerSimulator}, sin ruido, con $1024$ disparos y semilla $2026$ (Qiskit 2.6.3 y Qiskit Aer 0.18.4). Las frecuencias observadas se muestran en el Cuadro~\ref{tab:frecuencias}.
+
+\begin{table}[H]
+\centering
+\caption{Frecuencias observadas en $1024$ disparos del circuito en el simulador ideal. Las cadenas están en el orden $x_1 x_2 x_3$.}
+\label{tab:frecuencias}
+\begin{tabular}{ccc}
+\toprule
+Cadena $x_1 x_2 x_3$ & Veces observada & Proporción \\
+\midrule
+$000$ & $252$ & \num{0.2461} \\
+$001$ & $262$ & \num{0.2559} \\
+$110$ & $265$ & \num{0.2588} \\
+$111$ & $245$ & \num{0.2393} \\
+\midrule
+Total & $1024$ & \num{1.0000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Solo se observaron cuatro de las ocho cadenas posibles: $000$, $001$, $110$ y $111$. Las cadenas $010$, $011$, $100$ y $101$ no aparecieron en ningún disparo. Cada una de las cuatro cadenas observadas tiene una proporción cercana a $\frac{1}{4}$. Si la probabilidad de cada una es $\frac{1}{4}$, como se justifica en el numeral 2, el número de veces que aparece en $1024$ disparos tiene valor esperado $256$ y desviación estándar $\sqrt{1024 \cdot \frac{1}{4} \cdot \frac{3}{4}} \approx \num{13.9}$, y las cuatro frecuencias observadas están a menos de una desviación estándar de $256$.
+
+% ------------------------------------------------------------
+\subsection*{1.}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+¿Qué función $f \colon \{0,1\}^3 \to \{0,1\}^3$ representa el oráculo $U_f$? Deduzca del diagrama una expresión para cada bit de $f(x_1, x_2, x_3)$.
+\end{enunciado}
+
+La puerta $U_f$ actúa sobre los estados de la base como $U_f \ket{x} \ket{z} = \ket{x} \ket{z \oplus f(x)}$, donde $x = x_1 x_2 x_3$ es la entrada, $z = z_1 z_2 z_3$ es el registro de salida y $\oplus$ es la suma bit a bit módulo dos. Para leer $f$ del diagrama basta seguir qué le ocurre a cada línea $z_i$. Una CNOT con control $x_j$ y objetivo $z_i$ deja igual el bit $x_j$ y reemplaza $z_i$ por $z_i \oplus x_j$. En el diagrama, la línea $z_1$ es el objetivo de dos CNOT, con controles $x_1$ y $x_2$; la línea $z_2$ es el objetivo de una CNOT, con control $x_3$; y la línea $z_3$ es el objetivo de tres CNOT, con controles $x_1$, $x_2$ y $x_3$. Ninguna CNOT tiene como objetivo una línea de entrada, de modo que $x_1$, $x_2$ y $x_3$ no cambian. Al final del oráculo el registro de salida contiene
+\[
+\left( z_1 \oplus x_1 \oplus x_2,\;\; z_2 \oplus x_3,\;\; z_3 \oplus x_1 \oplus x_2 \oplus x_3 \right),
+\]
+y al comparar con $z \oplus f(x)$ se obtiene
+\[
+f(x_1, x_2, x_3) = \left( x_1 \oplus x_2,\;\; x_3,\;\; x_1 \oplus x_2 \oplus x_3 \right).
+\]
+Es decir, el primer bit de $f$ es $x_1 \oplus x_2$, el segundo es $x_3$ y el tercero es $x_1 \oplus x_2 \oplus x_3$. Como en el circuito las líneas $z_1$, $z_2$ y $z_3$ comienzan en $\ket{0}$, después del oráculo contienen exactamente $f(x)$. Los valores de $f$ para las ocho entradas son
+\[
+\begin{tabular}{lcccccccc}
+\toprule
+$x_1 x_2 x_3$ & $000$ & $001$ & $010$ & $011$ & $100$ & $101$ & $110$ & $111$ \\
+\midrule
+$f(x_1, x_2, x_3)$ & $000$ & $011$ & $101$ & $110$ & $101$ & $110$ & $000$ & $011$ \\
+\bottomrule
+\end{tabular}
+\]
+Cada valor de $f$ aparece exactamente dos veces en la tabla. El programa comprueba la expresión con el propio oráculo: para cada una de las ocho entradas prepara $\ket{x} \ket{000}$, aplica $U_f$ y mide el registro de salida, y los ocho valores coinciden con los de la tabla.
+
+% ------------------------------------------------------------
+\subsection*{2.}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+Un período de $f$ es una cadena $s \in \{0,1\}^3$ tal que $f(x \oplus s) = f(x)$ para toda entrada $x$, donde $\oplus$ denota la suma bit a bit módulo dos. ¿Cuál es el período no nulo de esta función? Si las mediciones no bastan para determinar el período, repita la simulación y acumule los resultados. Plantee y resuelva las ecuaciones que obtiene de sus mediciones y justifique por qué determinan un único $s \neq 000$.
+\end{enunciado}
+
+Sea $s = s_1 s_2 s_3$ el período no nulo y sea $q = q_1 q_2 q_3$ una cadena medida. Se denota por $q \cdot s$ el producto punto módulo dos, $q \cdot s = q_1 s_1 + q_2 s_2 + q_3 s_3 \pmod{2}$. En el algoritmo de Simon toda cadena medida cumple $q \cdot s = 0$. En efecto, después de las primeras Hadamard y de la consulta el estado del registro es $\frac{1}{\sqrt{8}} \sum_{x} \ket{x} \ket{f(x)}$, y las segundas Hadamard llevan cada $\ket{x}$ a $\frac{1}{\sqrt{8}} \sum_{q} (-1)^{q \cdot x} \ket{q}$. Cada valor de $f$ se alcanza exactamente en dos entradas, $x$ y $x \oplus s$, que aportan al mismo ket $\ket{q} \ket{f(x)}$. Como $q \cdot (x \oplus s) = q \cdot x + q \cdot s \pmod{2}$, la amplitud de ese ket es
+\[
+\frac{1}{8} \left[ (-1)^{q \cdot x} + (-1)^{q \cdot (x \oplus s)} \right] = \frac{(-1)^{q \cdot x}}{8} \left[ 1 + (-1)^{q \cdot s} \right].
+\]
+Si $q \cdot s = 1$, la amplitud es cero y esa cadena nunca se mide. Si $q \cdot s = 0$, la amplitud es $\pm \frac{1}{4}$.
+
+Cada cadena medida da entonces una ecuación lineal módulo dos para las incógnitas $s_1$, $s_2$ y $s_3$. Las cuatro cadenas observadas en la simulación dan
+\begin{align*}
+q = 000: &\qquad 0 = 0, \\
+q = 001: &\qquad s_3 = 0, \\
+q = 110: &\qquad s_1 + s_2 = 0, \\
+q = 111: &\qquad s_1 + s_2 + s_3 = 0,
+\end{align*}
+todas módulo dos. La cadena $000$ no aporta información, y la ecuación de $111$ es la suma de las ecuaciones de $001$ y de $110$, de modo que el sistema tiene dos ecuaciones independientes: $s_3 = 0$ y $s_1 + s_2 = 0$. La primera fija $s_3 = 0$. La segunda obliga a que $s_1 = s_2$, porque módulo dos la suma de dos bits es cero solo cuando los dos bits son iguales. Las soluciones del sistema son entonces $s = 000$ y $s = 110$, y el período no nulo es
+\[
+s = 110.
+\]
+
+Las ecuaciones determinan un único $s \neq 000$ porque hay tres incógnitas y dos ecuaciones independientes: el conjunto de soluciones es un subespacio de dimensión $3 - 2 = 1$ sobre los escalares $\{0, 1\}$, y un subespacio de dimensión uno tiene exactamente dos elementos, la cadena $000$ y una sola cadena distinta de $000$. Con una sola ecuación independiente el conjunto de soluciones tendría cuatro elementos y el período no quedaría determinado.
+
+El resultado coincide con la función del numeral 1. Sumar $s = 110$ a una entrada cambia a la vez $x_1$ y $x_2$, lo que deja igual a $x_1 \oplus x_2$ y no toca a $x_3$; los tres bits de $f$ quedan iguales y $f(x \oplus 110) = f(x)$ para toda entrada $x$. También coincide con las frecuencias del Cuadro~\ref{tab:frecuencias}: las cadenas con $q \cdot s = q_1 + q_2 = 0$ módulo dos son exactamente $000$, $001$, $110$ y $111$, y cada una se mide con probabilidad $4 \cdot \left( \frac{1}{4} \right)^2 = \frac{1}{4}$, porque $f$ toma cuatro valores distintos y cada uno aporta un ket con amplitud $\pm \frac{1}{4}$.
+
+Las mediciones bastaron para determinar el período y no fue necesario repetir la simulación: en los $1024$ disparos aparecieron las cuatro cadenas posibles, que contienen las dos ecuaciones independientes. Un solo disparo no habría bastado, porque da una sola ecuación, y la cadena $000$ no da ninguna.
+
+% ------------------------------------------------------------
+\subsection*{Código}
+% ------------------------------------------------------------
+
+El siguiente es el contenido del archivo \texttt{codigo/simon.py}. Al ejecutarlo se imprimen el circuito, los valores de $f$ leídos del oráculo, las frecuencias del Cuadro~\ref{tab:frecuencias}, las ecuaciones y el período.
+
+\lstinputlisting[style=Python, basicstyle=\fontsize{9.5}{13}\ttfamily\selectfont]{codigo/simon.py}

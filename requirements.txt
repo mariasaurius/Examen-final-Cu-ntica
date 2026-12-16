@@ -1,7 +1,2 @@
-qiskit==2.6.1
-qiskit-aer==0.18.2
-qiskit-ibm-runtime
-numpy
-matplotlib
-pylatexenc
-jupyter
+qiskit==2.6.3
+qiskit-aer==0.18.4

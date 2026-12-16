@@ -61,7 +61,7 @@ text=rojoUN
 (titulo)
 at (inicioTexto)
 {
-PROYECTO FINAL
+EXAMEN FINAL
 };
 
 \draw[
@@ -84,27 +84,14 @@ at (titulo.south west)
 Introducción a la Computación Cuántica
 };
 
-\node[
-anchor=north west,
-align=left,
-text width=15cm,
-font=\AncizarSansLightItalic\fontsize{16}{20}\selectfont,
-yshift=-0.6cm
-]
-(vision)
-at (subtitulo.south west)
-{
-Vision y la búsqueda de la Gema de la Mente:\\ el algoritmo de Grover
-};
-
 \draw[
 color=verdeUN,
 line width=1.8pt
 ]
-([yshift=-0.9cm]vision.south west)
+([yshift=-0.9cm]subtitulo.south west)
 --
 ([xshift=2.2cm,yshift=-0.9cm]
-vision.south west);
+subtitulo.south west);
 
 \node[
 anchor=west,
@@ -113,7 +100,7 @@ font=\AncizarSansMedium\fontsize{18}{24}\selectfont,
 yshift=-3.2cm
 ]
 (autor)
-at (vision.south west)
+at (subtitulo.south west)
 {
 María Paula Ardila Otero
 };

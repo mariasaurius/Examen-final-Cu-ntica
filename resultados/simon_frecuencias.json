@@ -1,0 +1,14 @@
+{
+  "disparos": 1024,
+  "semilla": 2026,
+  "orden": "x1 x2 x3",
+  "frecuencias": {
+    "000": 252,
+    "001": 262,
+    "110": 265,
+    "111": 245
+  },
+  "periodos_compatibles": [
+    "110"
+  ]
+}

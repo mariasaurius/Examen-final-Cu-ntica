@@ -1,0 +1,129 @@
+% ============================================================
+% PUNTO 1. Estados puros y mixtos
+%
+% Convenciones: base computacional en orden lexicográfico (000, 001, 010,
+% 011, 100, 101, 110, 111), que es el orden de las filas y las columnas de
+% las matrices. El qubit de la línea de arriba del circuito va a la
+% izquierda del ket y el de la línea de abajo va a la derecha.
+% ============================================================
+
+\begin{enunciado}
+Para cada matriz, determine si el estado es puro o mixto y justifique su respuesta. Escriba una descomposición convexa en proyectores de rango uno. Identifique los pesos y los kets normalizados que definen los proyectores. Use la base computacional en orden lexicográfico.
+\end{enunciado}
+
+Una matriz de densidad $\rho$ representa un estado puro cuando es un proyector de rango uno, es decir, cuando existe un ket normalizado $\ket{\psi}$ tal que $\rho = \ketbra{\psi}{\psi}$. Esto equivale a que $\Tr(\rho^2) = 1$, donde $\Tr$ denota la traza, es decir, la suma de las entradas de la diagonal; si $\Tr(\rho^2) < 1$, el estado es mixto. Una descomposición convexa en proyectores de rango uno es una expresión de la forma
+\[
+\rho = \sum_{k} p_k \ketbra{\psi_k}{\psi_k}, \qquad p_k \geq 0, \qquad \sum_{k} p_k = 1,
+\]
+donde los números $p_k$ son los pesos y los kets $\ket{\psi_k}$ están normalizados. La entrada de la fila $i$ y la columna $j$ de un proyector $\ketbra{\psi}{\psi}$ es $\psi_i \overline{\psi_j}$, donde $\psi_i$ denota la coordenada $i$ del vector $\ket{\psi}$ y la barra denota el conjugado complejo.
+
+La base computacional de tres qubits se toma en orden lexicográfico,
+\[
+\ket{000},\quad \ket{001},\quad \ket{010},\quad \ket{011},\quad \ket{100},\quad \ket{101},\quad \ket{110},\quad \ket{111},
+\]
+y ese es el orden de las filas y de las columnas de las tres matrices.
+
+% ------------------------------------------------------------
+\subsection*{(a)}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+$\rho_A = \frac{1}{8} J_8$, donde $J_8$ es la matriz de $8 \times 8$ cuyas entradas son todas iguales a uno.
+\end{enunciado}
+
+Cada entrada del producto $J_8 J_8$ es una suma de ocho unos, de modo que $J_8^2 = 8 J_8$. Por tanto,
+\[
+\rho_A^2 = \frac{1}{64} J_8^2 = \frac{8}{64} J_8 = \frac{1}{8} J_8 = \rho_A
+\qquad \text{y} \qquad
+\Tr(\rho_A^2) = \Tr(\rho_A) = 8 \cdot \frac{1}{8} = 1.
+\]
+Como $\Tr(\rho_A^2) = 1$, el estado $\rho_A$ es puro.
+
+Para hallar el ket se busca un vector $\ket{\psi_A}$ cuyas coordenadas cumplan $\psi_i \overline{\psi_j} = \frac{1}{8}$ para todas las parejas $i, j$. El vector con las ocho coordenadas iguales a $\frac{1}{\sqrt{8}}$ lo cumple, porque $\frac{1}{\sqrt{8}} \cdot \frac{1}{\sqrt{8}} = \frac{1}{8}$:
+\[
+\ket{\psi_A} = \frac{1}{\sqrt{8}} \left( \ket{000} + \ket{001} + \ket{010} + \ket{011} + \ket{100} + \ket{101} + \ket{110} + \ket{111} \right).
+\]
+Este ket está normalizado, pues $\braket{\psi_A}{\psi_A} = 8 \cdot \frac{1}{8} = 1$, y su producto externo es la matriz con todas las entradas iguales a $\frac{1}{8}$, es decir, $\ketbra{\psi_A}{\psi_A} = \frac{1}{8} J_8 = \rho_A$. La descomposición convexa tiene entonces un solo proyector, con peso $1$:
+\[
+\rho_A = 1 \cdot \ketbra{\psi_A}{\psi_A}.
+\]
+El ket $\ket{\psi_A}$ es la superposición uniforme de los ocho estados de la base. También se puede escribir como el producto de tres qubits en el estado $\ket{+} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right)$, esto es, $\ket{\psi_A} = \ket{+} \ket{+} \ket{+}$.
+
+% ------------------------------------------------------------
+\subsection*{(b)}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+$\rho_B = \frac{1}{4} \operatorname{diag}(1, 1, 0, 0, 0, 0, 1, 1)$.
+\end{enunciado}
+
+La matriz $\rho_B$ es diagonal, así que su cuadrado se obtiene elevando al cuadrado cada entrada de la diagonal:
+\[
+\rho_B^2 = \frac{1}{16} \operatorname{diag}(1, 1, 0, 0, 0, 0, 1, 1)
+\qquad \text{y} \qquad
+\Tr(\rho_B^2) = \frac{4}{16} = \frac{1}{4}.
+\]
+Como $\Tr(\rho_B^2) = \frac{1}{4} < 1$, el estado $\rho_B$ es mixto. Se llega a la misma conclusión con el rango: la matriz tiene cuatro entradas no nulas en la diagonal, de modo que su rango es cuatro y no uno.
+
+El proyector $\ketbra{x}{x}$ sobre un ket $\ket{x}$ de la base computacional es la matriz que tiene un uno en la posición de la diagonal que corresponde a $\ket{x}$ y ceros en todas las demás entradas. En el orden lexicográfico, las posiciones primera, segunda, séptima y octava de la diagonal corresponden a $\ket{000}$, $\ket{001}$, $\ket{110}$ y $\ket{111}$. Por tanto,
+\[
+\rho_B = \frac{1}{4} \ketbra{000}{000} + \frac{1}{4} \ketbra{001}{001} + \frac{1}{4} \ketbra{110}{110} + \frac{1}{4} \ketbra{111}{111}.
+\]
+Los cuatro pesos son iguales a $\frac{1}{4}$, son no negativos y suman $1$. Los kets $\ket{000}$, $\ket{001}$, $\ket{110}$ y $\ket{111}$ están normalizados por ser elementos de la base. El estado $\rho_B$ es una mezcla uniforme de esos cuatro estados clásicos: el registro se encuentra en uno de ellos, cada uno con probabilidad $\frac{1}{4}$, y no en una superposición.
+
+% ------------------------------------------------------------
+\subsection*{(c)}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+Sean $\alpha, \beta \in \C$ con $|\alpha|^2 + |\beta|^2 = 1$. En la siguiente matriz, $p = |\alpha|^2$, $q = |\beta|^2$ y $r = \alpha \overline{\beta}$.
+\[
+\rho_C = \frac{1}{4}
+\begin{pmatrix}
+p & r & r & p & p & -r & -r & p \\
+\bar{r} & q & q & \bar{r} & \bar{r} & -q & -q & \bar{r} \\
+\bar{r} & q & q & \bar{r} & \bar{r} & -q & -q & \bar{r} \\
+p & r & r & p & p & -r & -r & p \\
+p & r & r & p & p & -r & -r & p \\
+-\bar{r} & -q & -q & -\bar{r} & -\bar{r} & q & q & -\bar{r} \\
+-\bar{r} & -q & -q & -\bar{r} & -\bar{r} & q & q & -\bar{r} \\
+p & r & r & p & p & -r & -r & p
+\end{pmatrix}.
+\]
+\end{enunciado}
+
+Las entradas de $\rho_C$ son productos de $\alpha$, $\beta$ y sus conjugados, porque
+\[
+p = \alpha \overline{\alpha}, \qquad r = \alpha \overline{\beta}, \qquad \bar{r} = \beta \overline{\alpha}, \qquad q = \beta \overline{\beta}.
+\]
+Con esto, la primera fila de la matriz del enunciado, sin el factor $\frac{1}{4}$, es $\alpha$ multiplicado por el vector fila
+\[
+\begin{pmatrix}
+\overline{\alpha} & \overline{\beta} & \overline{\beta} & \overline{\alpha} & \overline{\alpha} & -\overline{\beta} & -\overline{\beta} & \overline{\alpha}
+\end{pmatrix},
+\]
+y la segunda fila es $\beta$ multiplicado por ese mismo vector fila. Las demás filas repiten estas dos: la cuarta, la quinta y la octava son iguales a la primera; la tercera es igual a la segunda, y la sexta y la séptima son la segunda con el signo cambiado, es decir, $-\beta$ multiplicado por el vector fila. Todas las filas son múltiplos de un mismo vector fila y no todas son nulas, porque $\alpha$ y $\beta$ no se anulan a la vez, de modo que la matriz tiene rango uno. Sean $c_1, \dots, c_8$ los factores de las ocho filas, es decir, los números $\alpha, \beta, \beta, \alpha, \alpha, -\beta, -\beta, \alpha$ en ese orden. El vector fila está formado por los conjugados de esos mismos números, $\overline{c_1}, \dots, \overline{c_8}$, y por eso la entrada de la fila $i$ y la columna $j$ de $\rho_C$ es
+\[
+\frac{1}{4}\, c_i\, \overline{c_j} = \frac{c_i}{2} \cdot \frac{\overline{c_j}}{2}.
+\]
+Esta es la forma $\psi_i \overline{\psi_j}$ de las entradas de un proyector, con coordenadas $\psi_i = \frac{c_i}{2}$. Se define entonces
+\[
+\ket{\psi_C} = \frac{1}{2} \left( \alpha \ket{000} + \beta \ket{001} + \beta \ket{010} + \alpha \ket{011} + \alpha \ket{100} - \beta \ket{101} - \beta \ket{110} + \alpha \ket{111} \right).
+\]
+
+La coordenada $i$ de $\ket{\psi_C}$ es $\frac{c_i}{2}$. La entrada de la fila $i$ y la columna $j$ de $\ketbra{\psi_C}{\psi_C}$ es el producto de la coordenada $i$ por el conjugado de la coordenada $j$, es decir, $\frac{c_i}{2} \cdot \frac{\overline{c_j}}{2}$, que es la entrada correspondiente de $\rho_C$. Por ejemplo, la entrada de la primera fila y la segunda columna es $\frac{\alpha}{2} \cdot \frac{\overline{\beta}}{2} = \frac{r}{4}$; la de la segunda fila y la segunda columna es $\frac{\beta}{2} \cdot \frac{\overline{\beta}}{2} = \frac{q}{4}$; la de la segunda fila y la sexta columna es $\frac{\beta}{2} \cdot \left( -\frac{\overline{\beta}}{2} \right) = -\frac{q}{4}$, y la de la sexta fila y la primera columna es $\left( -\frac{\beta}{2} \right) \cdot \frac{\overline{\alpha}}{2} = -\frac{\bar{r}}{4}$. Como esto vale para todas las parejas $i, j$, las $64$ entradas coinciden y
+\[
+\rho_C = \ketbra{\psi_C}{\psi_C}.
+\]
+El ket está normalizado, porque cuatro de sus coordenadas tienen módulo $\frac{|\alpha|}{2}$ y las otras cuatro tienen módulo $\frac{|\beta|}{2}$:
+\[
+\braket{\psi_C}{\psi_C} = \frac{1}{4} \left( 4 |\alpha|^2 + 4 |\beta|^2 \right) = |\alpha|^2 + |\beta|^2 = 1.
+\]
+En consecuencia, $\rho_C$ es un proyector de rango uno y el estado es puro. El criterio de la traza da lo mismo: como $\rho_C^2 = \ket{\psi_C} \braket{\psi_C}{\psi_C} \bra{\psi_C} = \rho_C$, se tiene
+\[
+\Tr(\rho_C^2) = \Tr(\rho_C) = \frac{1}{4} \left( 4p + 4q \right) = p + q = 1.
+\]
+La descomposición convexa tiene un solo proyector, con peso $1$:
+\[
+\rho_C = 1 \cdot \ketbra{\psi_C}{\psi_C}.
+\]

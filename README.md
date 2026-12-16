@@ -1,34 +1,34 @@
-# Vision y la búsqueda de la Gema de la Mente: el algoritmo de Grover
+# Examen final: Introducción a la Computación Cuántica
 
-Proyecto de implementación — Introducción a la Computación Cuántica (3010809), UNAL sede Medellín.
+Examen final de Introducción a la Computación Cuántica (3010809), UNAL sede Medellín.
 Autora: María Paula Ardila Otero.
 
-La Gema de la Mente está escondida en una de N = 2ⁿ bóvedas y Vision tiene un sensor (oráculo) que solo responde *sí* o *no*. Se compara una búsqueda clásica, que necesita del orden de N consultas, con el algoritmo de Grover, que necesita del orden de √N, en simulador ideal, simulador con ruido y hardware real de IBM Quantum.
+El examen tiene tres puntos:
+
+1. **Estados puros y mixtos.** Decidir si tres matrices de densidad de tres qubits son estados puros o mixtos y escribir cada una como combinación convexa de proyectores de rango uno.
+2. **Teleportación.** Seguir el estado de un circuito de teleportación de tres qubits a partir de la línea punteada y discutir si un circuito puede copiar un estado desconocido.
+3. **Algoritmo de Simon.** Implementar el circuito en Qiskit, ejecutarlo en un simulador ideal, deducir la función del oráculo y hallar su período a partir de las mediciones.
 
 ## Estructura
 
 | Archivo | Contenido |
 |---|---|
-| `codigo/sensor.py` | Función de búsqueda `f(w, x)` y sensor con contador de consultas |
-| `codigo/clasico.py` | Búsqueda clásica `buscar_clasico(n, consultar)` |
-| `codigo/oraculo.py` | Puerta `U_f` del sensor: `construir_oraculo(n, w)` |
-| `codigo/grover.py` | Difusor, circuito de Grover y `buscar(oraculo)` en simulador ideal |
-| `codigo/comparacion.py` | Prueba reproducible: misma gema para ambos y conteo de consultas |
-| `codigo/hardware.py` | Ejecución en IBM Quantum (y ensayo con el ruido de `FakeMarrakesh`) |
-| `codigo/vision_grover.ipynb` | Notebook exploratorio inicial (gráficas de iteraciones y ruido) |
-| `resultados/` | Figuras y resultados generados por el código |
-| `main.tex`, `Secciones/`, `Config/`, `Imágenes/` | Informe en LaTeX (sincronizado con Overleaf; compilar con XeLaTeX) |
+| `main.tex` | Documento principal (compilar con XeLaTeX) |
+| `Secciones/1.Estados_puros_y_mixtos.tex` | Punto 1 |
+| `Secciones/2.Teleportación.tex` | Punto 2 |
+| `Secciones/3.Algoritmo_de_Simon.tex` | Punto 3 |
+| `Config/`, `Imágenes/` | Plantilla de LaTeX (preámbulo, notación, portada, fuentes) |
+| `codigo/simon.py` | Circuito del punto 3 en Qiskit y simulación ideal |
+| `resultados/simon_frecuencias.json` | Frecuencias observadas en la simulación del punto 3 |
 
-## Cómo reproducir
+En el documento, los enunciados van en rojo (entorno `enunciado`, definido en `Config/cuantica.tex`) y la solución en negro.
+
+## Cómo reproducir el punto 3
 
 ```bash
 pip install -r requirements.txt
 cd codigo
-python clasico.py          # búsqueda clásica para todas las posiciones de la gema
-python oraculo.py          # verifica U_f|x>|b> = |x>|b xor f(x)>
-python grover.py           # Grover con n = 3 y dibujo del circuito
-python comparacion.py      # prueba reproducible clásico vs. Grover
-python hardware.py --estimar    # transpila y estima la duración sin enviar nada
-python hardware.py --simulado   # ensayo con el ruido de ibm_marrakesh
-python hardware.py              # hardware real (requiere cuenta de IBM Quantum y fijar CRITERIO)
+python simon.py
 ```
+
+El script imprime el circuito, los valores de `f` leídos del oráculo, las frecuencias observadas, las ecuaciones y el período, con cada cadena en el orden `x1 x2 x3` (las tres líneas superiores del diagrama, de arriba abajo). Las frecuencias quedan guardadas en `resultados/simon_frecuencias.json`. Se ejecutó con Qiskit 2.6.3 y Qiskit Aer 0.18.4, 1024 disparos y semilla 2026.

@@ -95,3 +95,50 @@
   boxrule=0pt, arc=0mm, left=5mm, right=3mm, top=2mm, bottom=2mm,
   before upper={{\AncizarSansSemiBold\color{verdeOscuroUN} #1.}\ }
 }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ENUNCIADOS
+% El texto del enunciado va en rojo (BrickRed) para distinguirlo de la
+% solución, que va en negro. Todo lo que quede dentro del entorno
+% (texto, ecuaciones y figuras de TikZ) hereda el color.
+% Uso: \begin{enunciado} ... \end{enunciado}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter
+\newenvironment{enunciado}
+  {\par\color{BrickRed}\if@nobreak\nobreak\fi\ignorespaces}
+  {\par\smallskip}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CIRCUITOS CUÁNTICOS EN TIKZ
+% Las líneas de los qubits se dibujan con \draw y las puertas con estos
+% comandos. El color es el del texto que las rodea: dentro de un
+% enunciado salen en rojo y en la solución salen en negro.
+%   \compuerta{x}{y}{H}        caja con una puerta de un qubit en (x, y)
+%   \compuertaCNOT{x}{yc}{yo}  CNOT en la columna x: control en yc, objetivo en yo
+%   \compuertaCZ{x}{yc}{yo}    Z controlada: control en yc, caja Z en yo
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tikzset{
+  circuito/.style={line width=0.5pt},
+  puerta/.style={draw, fill=white, minimum size=5mm, inner sep=1pt, font=\small},
+  control/.style={circle, fill, inner sep=0pt, minimum size=1.5mm},
+  objetivo/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.8mm}
+}
+
+\newcommand{\compuerta}[3]{\node[puerta] at (#1,#2) {$#3$};}
+
+\newcommand{\compuertaCNOT}[3]{%
+  \draw (#1,#2) -- (#1,#3);
+  \node[control] at (#1,#2) {};
+  \node[objetivo] (objetivoAux) at (#1,#3) {};
+  \draw (objetivoAux.north) -- (objetivoAux.south)
+        (objetivoAux.west) -- (objetivoAux.east);
+}
+
+\newcommand{\compuertaCZ}[3]{%
+  \draw (#1,#2) -- (#1,#3);
+  \node[control] at (#1,#2) {};
+  \node[puerta] at (#1,#3) {$Z$};
+}

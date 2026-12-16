@@ -1,0 +1,118 @@
+% ============================================================
+% PUNTO 2. Teleportación
+%
+% Circuito del enunciado, de izquierda a derecha:
+%   1. H en q2
+%   2. CNOT con control q2 y objetivo q3
+%   3. CNOT con control q1 y objetivo q2
+%   4. H en q1
+%   -- línea punteada: aquí el registro está en rho_C --
+%   5. CNOT con control q2 y objetivo q3
+%   6. Z controlada con control q1 y la caja Z en q3
+%   7. H en q1 y H en q2
+% ============================================================
+
+\begin{enunciado}
+El primer qubit entra en el estado $\ket{\phi} = \alpha \ket{0} + \beta \ket{1}$. Los qubits 2 y 3 comienzan en $\ket{00}$. El circuito se lee de izquierda a derecha. Escriba los kets en el orden $\ket{q_1 q_2 q_3}$, que corresponde a las líneas del circuito de arriba abajo.
+
+\begin{center}
+\begin{tikzpicture}[circuito]
+  % Líneas de los qubits: q1 arriba, q3 abajo
+  \draw (0,1.6) -- (9.6,1.6);
+  \draw (0,0.8) -- (9.6,0.8);
+  \draw (0,0)   -- (9.6,0);
+  \node[left] at (0,1.6) {$q_1 \;\; \ket{\phi}$};
+  \node[left] at (0,0.8) {$q_2 \;\; \ket{0}$};
+  \node[left] at (0,0)   {$q_3 \;\; \ket{0}$};
+  % Antes de la línea punteada
+  \compuerta{0.7}{0.8}{H}
+  \compuertaCNOT{1.9}{0.8}{0}
+  \compuertaCNOT{3.1}{1.6}{0.8}
+  \compuerta{4.3}{1.6}{H}
+  % Línea punteada
+  \draw[dashed] (5.15,-0.4) -- (5.15,2.0);
+  \node[above] at (5.15,2.0) {$\rho_C$};
+  % Después de la línea punteada
+  \compuertaCNOT{6.0}{0.8}{0}
+  \compuertaCZ{7.2}{1.6}{0}
+  \compuerta{8.5}{1.6}{H}
+  \compuerta{8.5}{0.8}{H}
+\end{tikzpicture}
+\end{center}
+\end{enunciado}
+
+% ------------------------------------------------------------
+\subsection*{1.}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+En la línea punteada el registro se encuentra en el estado $\rho_C$ del punto 1(c). A partir de su descomposición, aplique las puertas restantes y compruebe que la salida es $\ket{00}_{12} \ket{\phi}_3$.
+\end{enunciado}
+
+Una puerta es una matriz unitaria $U$ que transforma una matriz de densidad $\rho$ en $U \rho U^\dagger$, donde $U^\dagger$ es la adjunta de $U$, es decir, su transpuesta conjugada. En el punto 1(c) se obtuvo la descomposición $\rho_C = \ketbra{\psi_C}{\psi_C}$, con un solo proyector, de modo que después de aplicar $U$ el estado es
+\[
+U \rho_C U^\dagger = U \ketbra{\psi_C}{\psi_C} U^\dagger = \left( U \ket{\psi_C} \right) \left( U \ket{\psi_C} \right)^\dagger,
+\]
+que es el proyector sobre el ket $U \ket{\psi_C}$. Basta entonces aplicar las puertas restantes al ket
+\[
+\ket{\psi_C} = \frac{1}{2} \left( \alpha \ket{000} + \beta \ket{001} + \beta \ket{010} + \alpha \ket{011} + \alpha \ket{100} - \beta \ket{101} - \beta \ket{110} + \alpha \ket{111} \right).
+\]
+Para seguir el efecto de las puertas conviene agrupar los ocho términos según los dos primeros qubits:
+\[
+\ket{\psi_C} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \beta \ket{0} + \alpha \ket{1} \right) + \ket{10} \left( \alpha \ket{0} - \beta \ket{1} \right) + \ket{11} \left( -\beta \ket{0} + \alpha \ket{1} \right) \Big].
+\]
+En cada término, el primer ket corresponde a los qubits $q_1 q_2$ y el paréntesis corresponde al qubit $q_3$. Después de la línea punteada quedan tres pasos: una CNOT con control $q_2$ y objetivo $q_3$, una $Z$ controlada con control $q_1$ que actúa sobre $q_3$, y una Hadamard en $q_1$ junto con otra en $q_2$.
+
+La CNOT con control $q_2$ y objetivo $q_3$ deja iguales los kets con $q_2 = 0$ e intercambia $\ket{0}$ y $\ket{1}$ en el tercer qubit cuando $q_2 = 1$. Solo cambian los términos que empiezan por $\ket{01}$ y por $\ket{11}$, y el estado pasa a ser
+\[
+\ket{\psi_1} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{10} \left( \alpha \ket{0} - \beta \ket{1} \right) + \ket{11} \left( \alpha \ket{0} - \beta \ket{1} \right) \Big].
+\]
+La $Z$ controlada deja iguales los kets con $q_1 = 0$ y, cuando $q_1 = 1$, aplica $Z$ al tercer qubit, es decir, no modifica $\ket{0}$ y cambia el signo de $\ket{1}$. Solo cambian los términos que empiezan por $\ket{10}$ y por $\ket{11}$:
+\[
+\ket{\psi_2} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{10} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{11} \left( \alpha \ket{0} + \beta \ket{1} \right) \Big].
+\]
+Los cuatro términos tienen ahora el mismo estado en el tercer qubit, que es $\ket{\phi} = \alpha \ket{0} + \beta \ket{1}$, y se puede sacar como factor común:
+\[
+\ket{\psi_2} = \frac{1}{2} \left( \ket{00} + \ket{01} + \ket{10} + \ket{11} \right) \ket{\phi} = \ket{+} \ket{+} \ket{\phi},
+\qquad \text{con } \ket{+} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right).
+\]
+
+Por último, como $H \ket{0} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right)$ y $H \ket{1} = \frac{1}{\sqrt{2}} \left( \ket{0} - \ket{1} \right)$, la Hadamard lleva $\ket{+}$ a $\ket{0}$:
+\[
+H \ket{+} = \frac{1}{\sqrt{2}} \left( H \ket{0} + H \ket{1} \right) = \frac{1}{2} \Big[ \left( \ket{0} + \ket{1} \right) + \left( \ket{0} - \ket{1} \right) \Big] = \ket{0}.
+\]
+Al aplicar $H$ en $q_1$ y en $q_2$ se obtiene
+\[
+\ket{\psi_3} = \left( H \ket{+} \right) \left( H \ket{+} \right) \ket{\phi} = \ket{0} \ket{0} \ket{\phi} = \ket{00}_{12} \ket{\phi}_3.
+\]
+La salida del circuito es entonces el estado puro $\ketbra{\psi_3}{\psi_3}$, con $\ket{\psi_3} = \ket{00}_{12} \ket{\phi}_3$, como se quería comprobar. El estado $\ket{\phi}$ que entró por $q_1$ sale por $q_3$, y los qubits $q_1$ y $q_2$ terminan en $\ket{00}$, sin información sobre $\alpha$ ni sobre $\beta$.
+
+% ------------------------------------------------------------
+\subsection*{2.}
+% ------------------------------------------------------------
+
+\begin{enunciado}
+¿Existe un circuito que, para todo estado $\ket{\phi}$ de un qubit, transforme $\ket{\phi} \ket{0} \ket{0}$ en $\ket{0} \ket{\phi} \ket{\phi}$? Justifique su respuesta.
+\end{enunciado}
+
+No existe tal circuito. Un circuito sobre tres qubits es un producto de puertas unitarias, de modo que es una matriz unitaria $U$ de $8 \times 8$ y, en particular, es lineal: para kets $\ket{u}$, $\ket{v}$ y números complejos $a$, $b$ se cumple $U \left( a \ket{u} + b \ket{v} \right) = a\, U \ket{u} + b\, U \ket{v}$. Supóngase que existe una matriz unitaria $U$ tal que
+\[
+U \ket{\phi} \ket{0} \ket{0} = \ket{0} \ket{\phi} \ket{\phi} \qquad \text{para todo estado } \ket{\phi} \text{ de un qubit.}
+\]
+Al tomar $\ket{\phi} = \ket{0}$ y $\ket{\phi} = \ket{1}$ se obtiene
+\[
+U \ket{000} = \ket{000} \qquad \text{y} \qquad U \ket{100} = \ket{011}.
+\]
+Sea ahora $\ket{\phi} = \alpha \ket{0} + \beta \ket{1}$ un estado cualquiera. Como $\ket{\phi} \ket{0} \ket{0} = \alpha \ket{000} + \beta \ket{100}$, la linealidad obliga a que
+\[
+U \ket{\phi} \ket{0} \ket{0} = \alpha\, U \ket{000} + \beta\, U \ket{100} = \alpha \ket{000} + \beta \ket{011}.
+\]
+Por otro lado, la condición exige que
+\[
+U \ket{\phi} \ket{0} \ket{0} = \ket{0} \left( \alpha \ket{0} + \beta \ket{1} \right) \left( \alpha \ket{0} + \beta \ket{1} \right) = \alpha^2 \ket{000} + \alpha \beta \ket{001} + \alpha \beta \ket{010} + \beta^2 \ket{011}.
+\]
+La primera expresión no tiene componentes en $\ket{001}$ ni en $\ket{010}$, mientras que la segunda tiene amplitud $\alpha \beta$ en ambos. Las dos expresiones solo pueden representar el mismo estado si $\alpha \beta = 0$, es decir, si $\ket{\phi}$ es $\ket{0}$ o $\ket{1}$ salvo una fase global. Para cualquier superposición con $\alpha \neq 0$ y $\beta \neq 0$ los dos kets son distintos y no difieren solo en una fase global. Por ejemplo, con $\ket{\phi} = \ket{+}$ la linealidad da $\frac{1}{\sqrt{2}} \left( \ket{000} + \ket{011} \right)$, mientras que la condición exige $\frac{1}{2} \left( \ket{000} + \ket{001} + \ket{010} + \ket{011} \right)$. Esto contradice la suposición y, por tanto, ningún circuito cumple la condición para todo $\ket{\phi}$. La conclusión es la misma si la condición se entiende salvo una fase global: en ese caso $U \ket{000} = e^{i \gamma_0} \ket{000}$ y $U \ket{100} = e^{i \gamma_1} \ket{011}$ para ciertos números reales $\gamma_0$ y $\gamma_1$, y la linealidad da $\alpha e^{i \gamma_0} \ket{000} + \beta e^{i \gamma_1} \ket{011}$, que sigue sin tener componentes en $\ket{001}$ ni en $\ket{010}$.
+
+El obstáculo está en las superposiciones y no en los estados de la base. Los estados $\ket{0}$ y $\ket{1}$ sí se pueden copiar: el circuito formado, en este orden, por una CNOT con control $q_1$ y objetivo $q_2$, una CNOT con control $q_1$ y objetivo $q_3$, y una CNOT con control $q_2$ y objetivo $q_1$ lleva $\ket{x} \ket{0} \ket{0}$ a $\ket{0} \ket{x} \ket{x}$ para $x \in \{0, 1\}$. Sin embargo, aplicado a $\ket{\phi} \ket{0} \ket{0}$ ese circuito produce $\alpha \ket{000} + \beta \ket{011}$, el estado que da la linealidad: cuando $\alpha \neq 0$ y $\beta \neq 0$, los qubits $q_2$ y $q_3$ quedan entrelazados y no en el producto $\ket{\phi} \ket{\phi}$.
+
+Este resultado es el teorema de no clonación: ningún circuito copia un estado desconocido de un qubit. Es coherente con el numeral anterior, porque en la teleportación el estado $\ket{\phi}$ pasa de $q_1$ a $q_3$, pero $q_1$ termina en $\ket{0}$, de modo que al final hay una sola copia de $\ket{\phi}$.
