@@ -1,0 +1,69 @@
+\documentclass[12pt]{article}
+
+\input{Config/preambulo}
+\input{Config/cuantica}
+
+\begin{document}
+
+\input{Config/portada_capitulo}
+\input{Config/portada}
+
+\newpage
+
+% Tabla de contenidos
+\renewcommand{\contentsname}{Tabla de contenido}
+\tableofcontents
+\newpage
+
+\section{Introducción}\label{sec:intro}
+
+\input{Secciones/1.Introducción}
+
+\section{Formulación del problema}\label{sec:problema}
+
+\input{Secciones/2.Formulación_del_problema}
+
+\section{Algoritmo clásico de referencia}\label{sec:clasico}
+
+\input{Secciones/3.Algoritmo_clásico}
+
+\section{El sensor como puerta cuántica}\label{sec:oraculo}
+
+\input{Secciones/4.Oráculo_cuántico}
+
+\section{Algoritmo de Grover}\label{sec:grover}
+
+\input{Secciones/5.Algoritmo_de_Grover}
+
+\section{Origen de la ventaja}\label{sec:ventaja}
+
+\input{Secciones/6.Origen_de_la_ventaja}
+
+\section{Implementación y prueba reproducible}\label{sec:implementacion}
+
+\input{Secciones/7.Implementación}
+
+\section{Experimento en hardware cuántico}\label{sec:hardware}
+
+\input{Secciones/8.Experimento_en_hardware}
+
+\section{Comparación con el algoritmo clásico}\label{sec:comparacion}
+
+\input{Secciones/9.Comparación_clásica}
+
+\section{Discusión de limitaciones}\label{sec:limitaciones}
+
+\input{Secciones/10.Discusión_de_limitaciones}
+
+\section{Conclusiones}\label{sec:conclusiones}
+
+\input{Secciones/11.Conclusiones}
+
+\begin{thebibliography}{9}
+\bibitem{grover96} L.~K. Grover, ``A fast quantum mechanical algorithm for database search'', \emph{Proceedings of the 28th Annual ACM Symposium on Theory of Computing}, 1996, pp.~212--219.
+\bibitem{bbbv97} C.~H. Bennett, E.~Bernstein, G.~Brassard y U.~Vazirani, ``Strengths and weaknesses of quantum computing'', \emph{SIAM Journal on Computing} 26(5), 1997, pp.~1510--1523.
+\bibitem{nc} M.~A. Nielsen e I.~L. Chuang, \emph{Quantum Computation and Quantum Information}, Cambridge University Press, 2010, cap.~6.
+\bibitem{ibm} IBM Quantum, ``Grover's algorithm'' (tutorial), \url{https://quantum.cloud.ibm.com/docs/tutorials/grovers-algorithm}.
+\end{thebibliography}
+
+\end{document}

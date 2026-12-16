@@ -1,0 +1,69 @@
+\subsection*{La búsqueda exhaustiva}
+
+Como el sensor no da ninguna pista aparte de «sí» o «no», la estrategia
+clásica natural es la búsqueda exhaustiva: se fija un orden de las $N$
+bóvedas y se consultan una por una hasta que el sensor responda $1$. La
+última bóveda del orden no hace falta consultarla, porque si las $N - 1$
+anteriores respondieron $0$, la gema solo puede estar en la que queda. Por
+eso esta estrategia siempre encuentra la gema y hace como máximo $N - 1$
+consultas. Ese máximo se alcanza cuando la gema está en una de las dos
+últimas bóvedas del orden.
+
+Para saber cuántas consultas hace en promedio, se supone que la gema puede
+estar en cualquiera de las $N$ bóvedas con la misma probabilidad $1/N$. Si
+la gema está en la posición $j$ del orden, con $j \leq N - 1$, la búsqueda
+hace $j$ consultas, y si está en la última posición hace $N - 1$. Usando que
+$1 + 2 + \cdots + (N-1) = \frac{(N-1)N}{2}$, el promedio de consultas es
+\begin{equation}\label{eq:promedio}
+  \frac{1}{N}\Bigl( 1 + 2 + \cdots + (N-1) + (N-1) \Bigr)
+  = \frac{N-1}{2} + \frac{N-1}{N}
+  = \frac{(N-1)(N+2)}{2N},
+\end{equation}
+que para $N$ grande es aproximadamente $N/2$. Por ejemplo, para $n = 3$ hay
+$N = 8$ bóvedas, el peor caso es de $7$ consultas y el promedio es
+$\frac{7 \cdot 10}{16} \approx 4{,}4$.
+
+\subsection*{Ninguna estrategia clásica lo hace mejor}
+
+Podría pensarse que existe un orden más inteligente, o una estrategia que
+elija cada consulta según las respuestas anteriores, que necesite menos
+consultas. El siguiente resultado muestra que no es así. En él se consideran
+estrategias \emph{deterministas}, es decir, que no usan el azar: la primera
+consulta está fija, la segunda depende solo de la primera respuesta, la
+tercera de las dos primeras, y así sucesivamente.
+
+\begin{teorema}[Número mínimo de consultas clásicas]
+Toda estrategia clásica determinista que encuentre la gema con certeza,
+para cualquier $w \in \{0,1\}^n$, hace al menos $N - 1$ consultas para
+alguna $w$.
+\end{teorema}
+
+\begin{proof}
+Como la estrategia es determinista, las consultas que hace mientras el
+sensor responde $0$ están fijas desde el comienzo. Sean $y_1, y_2, \dots$
+esas consultas. Las primeras $N - 2$ de ellas cubren como máximo $N - 2$
+bóvedas, así que hay al menos dos bóvedas distintas $u$ y $v$ que no
+aparecen entre ellas.
+
+Si la gema está en $u$, las primeras $N - 2$ respuestas son todas $0$, y lo
+mismo pasa si la gema está en $v$. Entonces, durante esas consultas, la
+estrategia recibe exactamente la misma información en los dos casos y hace
+exactamente lo mismo. Si se detuviera en ese tramo y anunciara una bóveda
+$a$, anunciaría la misma $a$ en los dos casos, pero $a$ no puede ser igual
+a $u$ y a $v$ a la vez, de modo que fallaría en uno de ellos. Como la
+estrategia nunca falla, no puede detenerse en las primeras $N - 2$
+consultas cuando $w = u$, y por lo tanto hace al menos $N - 1$ consultas
+para esa $w$.
+\end{proof}
+
+La búsqueda exhaustiva hace exactamente $N - 1$ consultas en el peor caso,
+así que es la mejor estrategia posible entre las que garantizan encontrar
+la gema. Usar el azar tampoco cambia el orden de magnitud. Si las bóvedas
+se revisan en un orden aleatorio, la gema queda en cualquier posición del
+orden con probabilidad $1/N$, y el promedio de consultas es el
+de~\eqref{eq:promedio}, $\frac{(N-1)(N+2)}{2N} \approx N/2$, sin importar
+dónde esté la gema; lo que se gana es que ya no hay una $w$ que sea siempre
+el peor caso. En resumen, un algoritmo clásico necesita un número de
+consultas proporcional a $N = 2^n$, tanto en el peor caso como en promedio.
+Este es el costo con el que se compara el algoritmo de Grover en las
+secciones siguientes.

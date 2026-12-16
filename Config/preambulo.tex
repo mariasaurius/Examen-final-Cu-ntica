@@ -1,0 +1,373 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IDIOMA
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[spanish]{babel}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GEOMETRÍA
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[
+top=0.65in,
+bottom=0.65in,
+left=0.65in,
+right=0.65in
+]{geometry}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CLASE BOOK
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{fontspec}
+\usepackage{microtype}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MATEMÁTICAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{cancel}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GRÁFICOS Y TABLAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{pdflscape}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLORES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{colortbl}
+\input{Config/colores}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TIKZ
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{tikz}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HIPERVÍNCULOS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CAJAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[most]{tcolorbox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CAPTIONS Y LISTAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{caption}
+\usepackage{enumitem}
+
+\setlength{\belowcaptionskip}{12pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NÚMEROS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{siunitx}
+
+\sisetup{
+table-number-alignment = center,
+input-symbols = {+},
+table-space-text-post = {+}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SECCIONES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{titlesec}
+
+\titleformat{\section}
+{\Large\bfseries}
+{\thesection.}{0.5em}{}
+[\vspace{0.3em}\color{rojoUN}\titlerule]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COLORBOX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtcolorbox{cuadro_verde}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=verdeUN,
+    colbacktitle=verdeUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{cuadro_verdeOscuro}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=verdeOscuroUN,
+    colbacktitle=verdeOscuroUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{cuadro_rojo}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=rojoUN,
+    colbacktitle=rojoUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{cuadro_rojo_Oscuro}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=rojoOscuroUN,
+    colbacktitle=rojoOscuroUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{cuadro_grisClaro}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=grisClaroUN,
+    colbacktitle=grisClaroUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{cuadro_grisOscuro}[1]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=grisOscuroUN,
+    colbacktitle=grisOscuroUN,
+    coltitle=white,
+    fonttitle=\AncizarSansSemiBold,
+    title=#1,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+
+\newtcolorbox{nota}{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=verdeUN,
+    borderline west={3pt}{0pt}{verdeUN},
+    boxrule=0pt,
+    arc=0mm,
+    left=5mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LISTINGS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTE JETBRAINS MONO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\setmonofont{Latin Modern Mono}
+\setmonofont{IBM Plex Mono}
+%\setmonofont{Source Code Pro}
+
+%\setmonofont[
+%Path=Config/Fuentes/JetBrains/,
+%UprightFont=JetBrainsMono-Regular.ttf,
+%BoldFont=JetBrainsMonoNL-Bold.ttf,
+%ItalicFont=JetBrainsMono-Italic.ttf,
+%BoldItalicFont=JetBrainsMonoNL-BoldItalic.ttf
+%]{JetBrainsMono-Regular.ttf}
+
+
+\usepackage{listings}
+
+\lstdefinestyle{Rcode}{
+language=R,
+backgroundcolor=\color{bgcream},
+keywordstyle=\color{keywordcolor}\bfseries,
+commentstyle=\color{commentcolor}\itshape,
+stringstyle=\color{stringcolor},
+basicstyle=\fontsize{10}{14}\ttfamily\selectfont,
+numbers=left,
+numberstyle=\footnotesize\color{grisClaroUN},
+numbersep=8pt,
+frame=single,
+rulecolor=\color{grisClaroUN},
+breaklines=true,
+showstringspaces=false,
+morekeywords={library,ggplot,df2,zcounts},
+xleftmargin=10pt,
+framesep=6pt
+}
+
+\lstdefinestyle{Routput}{
+basicstyle=\fontsize{10}{14}\ttfamily\selectfont,
+backgroundcolor=\color{white},
+frame=single,
+rulecolor=\color{grisClaroUN},
+breaklines=true,
+showstringspaces=false,
+numbers=none,
+xleftmargin=10pt,
+framesep=6pt
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTE PRINCIPAL DEL DOCUMENTO (SERIF)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setmainfont[
+Path=Config/Fuentes/Serif/,
+UprightFont=AncizarSerif-Regular.ttf,
+ItalicFont=AncizarSerif-Italic.ttf,
+BoldFont=AncizarSerif-Bold.ttf,
+BoldItalicFont=AncizarSerif-BoldItalic.ttf
+]
+{AncizarSerif-Regular.ttf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTES SANS (PORTADA)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newfontfamily\AncizarSansMedium[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-Medium.ttf}
+
+\newfontfamily\AncizarSansLight[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-Light.ttf}
+
+\newfontfamily\AncizarSansLightItalic[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-LightItalic.ttf}
+
+\newfontfamily\AncizarSansRegular[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-Regular.ttf}
+
+\newfontfamily\AncizarSansSemiBold[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-SemiBold.ttf}
+
+\newfontfamily\AncizarSansExtraBold[
+Path=Config/Fuentes/Sans/
+]
+{AncizarSans-ExtraBold.ttf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTES SERIF AUXILIARES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newfontfamily\AncizarSerifMedium[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-Medium.ttf}
+
+\newfontfamily\AncizarSerifLight[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-Light.ttf}
+
+\newfontfamily\AncizarSerifLightItalic[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-LightItalic.ttf}
+
+\newfontfamily\AncizarSerifRegular[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-Regular.ttf}
+
+\newfontfamily\AncizarSerifSemiBold[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-SemiBold.ttf}
+
+\newfontfamily\AncizarSerifExtraBold[
+Path=Config/Fuentes/Serif/
+]
+{AncizarSerif-ExtraBold.ttf}

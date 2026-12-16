@@ -1,0 +1,180 @@
+\subsection*{La puerta de consulta}
+
+Para usar el sensor dentro de un circuito cuántico hay que convertirlo en
+una puerta, y toda puerta cuántica es unitaria, así que en particular se
+puede deshacer. La función $f$ sola no sirve para esto, porque a partir de
+la respuesta $f(x) = 0$ no se puede recuperar la bóveda $x$ que se
+consultó. La solución usual es agregar un qubit en el que se escribe la
+respuesta y dejar intactos los qubits de la bóveda.
+
+Se usan entonces $n + 1$ qubits. Los qubits $q_0, \dots, q_{n-1}$ guardan
+la bóveda, con el bit $x_i$ de $x$ en el qubit $q_i$, y el qubit $q_n$ es
+el \emph{qubit de respuesta}. Los estados de la base de los $n + 1$ qubits
+se escriben $\ket{x}\ket{b}$, donde $x \in \{0,1\}^n$ es la bóveda y
+$b \in \{0,1\}$ es el valor del qubit de respuesta. Para dos bits $a$ y
+$b$, se denota por $a \oplus b$ su suma módulo $2$, que vale $0$ si
+$a = b$ y $1$ si $a \neq b$; en particular, $b \oplus 0 = b$ y
+$b \oplus 1$ es el bit contrario a $b$.
+
+\begin{definicion}[Puerta de consulta]
+La \emph{puerta de consulta} de $f$ es el operador lineal $U_f$ sobre
+$n + 1$ qubits definido sobre la base computacional por
+\begin{equation}\label{eq:uf}
+  U_f \ket{x}\ket{b} = \ket{x}\ket{b \oplus f(x)},
+  \qquad x \in \{0,1\}^n,\; b \in \{0,1\}.
+\end{equation}
+Cada aplicación de $U_f$ cuenta como una consulta.
+\end{definicion}
+
+Según~\eqref{eq:uf}, $U_f\ket{x}\ket{b} = \ket{x}\ket{b \oplus f(x)}$, la
+puerta deja la bóveda como estaba y voltea el qubit de respuesta
+únicamente cuando $x = w$. Si el qubit de respuesta empieza en $\ket{0}$,
+termina en $\ket{f(x)}$, que es justamente la respuesta del sensor. Además,
+al aplicar $U_f$ dos veces se obtiene
+$\ket{x}\ket{b \oplus f(x) \oplus f(x)} = \ket{x}\ket{b}$, porque sumar dos
+veces el mismo bit no cambia nada. Entonces $U_f U_f = I$, y como $U_f$
+solo intercambia entre sí algunos estados de la base, es una puerta
+unitaria.
+
+\subsection*{Construcción con compuertas}
+
+La puerta se construye con dos tipos de compuertas. La primera es la
+compuerta $X$, que actúa sobre un qubit e intercambia $\ket{0}$ y
+$\ket{1}$, es decir, $X\ket{a} = \ket{a \oplus 1}$. La segunda es la $X$
+multicontrolada, que tiene $n$ qubits de control y un qubit objetivo: aplica
+$X$ al objetivo si todos los controles están en $\ket{1}$ y no hace nada en
+los demás casos. Con un solo control es la compuerta CNOT y con dos es la
+compuerta de Toffoli.
+
+Si la gema estuviera en la bóveda $w = 11\cdots1$, bastaría una $X$
+multicontrolada con los controles en $q_0, \dots, q_{n-1}$ y el objetivo
+en $q_n$, porque esa compuerta voltea el qubit de respuesta exactamente
+cuando todos los bits de $x$ valen $1$. Para una $w$ cualquiera, primero
+se aplica $X$ a los qubits $q_i$ en los que $w_i = 0$. Con esto, el qubit
+$q_i$ queda en $\ket{1}$ exactamente cuando $x_i = w_i$: si $w_i = 1$ no
+se tocó y vale $1$ cuando $x_i = 1$, y si $w_i = 0$ se volteó y vale $1$
+cuando $x_i = 0$. Por lo tanto, todos los controles quedan en $\ket{1}$
+solo cuando $x = w$, y la $X$ multicontrolada voltea el qubit de respuesta
+solo en ese caso. Al final se aplican otra vez las mismas $X$, que
+devuelven los qubits de la bóveda a su valor original. El resultado es
+$\ket{x}\ket{b \oplus 1}$ si $x = w$ y $\ket{x}\ket{b}$ si $x \neq w$, que
+es lo que pide~\eqref{eq:uf}. La Figura~\ref{fig:uf} muestra el circuito
+para $n = 3$ y $w = 101$, donde el único bit de $w$ que vale $0$ es
+$w_1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.85cm,
+    compuerta/.style={draw=grisOscuroUN, fill=white, minimum size=6.5mm,
+                      inner sep=1pt, font=\small}]
+  % cables
+  \foreach \y/\izq/\der in {
+      0/{$q_0$:\ $\ket{x_0}$}/{$\ket{x_0}$},
+      1/{$q_1$:\ $\ket{x_1}$}/{$\ket{x_1}$},
+      2/{$q_2$:\ $\ket{x_2}$}/{$\ket{x_2}$},
+      3/{$q_3$:\ $\ket{b}$}/{$\ket{b \oplus f(x)}$}}{
+    \draw[grisOscuroUN] (0,-\y) -- (5,-\y);
+    \node[anchor=east, font=\small] at (-0.1,-\y) {\izq};
+    \node[anchor=west, font=\small] at (5.1,-\y) {\der};
+  }
+  % X antes y después en q_1
+  \node[compuerta] at (1.1,-1) {$X$};
+  \node[compuerta] at (3.9,-1) {$X$};
+  % X multicontrolada
+  \draw[verdeOscuroUN, thick] (2.5,0) -- (2.5,-3.2);
+  \foreach \y in {0,1,2}{ \fill[verdeOscuroUN] (2.5,-\y) circle (2.2pt); }
+  \draw[verdeOscuroUN, thick, fill=white] (2.5,-3) circle (0.2);
+  \draw[verdeOscuroUN, thick] (2.5,-2.8) -- (2.5,-3.2);
+  \draw[verdeOscuroUN, thick] (2.3,-3) -- (2.7,-3);
+\end{tikzpicture}
+\caption{Circuito de $U_f$ para $n = 3$ y $w = 101$. La $X$ multicontrolada
+voltea el qubit de respuesta $q_3$ solo cuando $q_0$, $q_1$ y $q_2$ están en
+$\ket{1}$, y las compuertas $X$ en $q_1$ hacen que eso ocurra exactamente
+cuando $x = 101$.}
+\label{fig:uf}
+\end{figure}
+
+Como comprobación, con $w = 101$ y la bóveda $x = 101$ se tiene
+$x_2 x_1 x_0 = 101$. La primera $X$ cambia $q_1$ de $0$ a $1$, los tres
+controles quedan en $1$ y el qubit de respuesta se voltea, de modo que
+\[
+  U_f\ket{101}\ket{0} = \ket{101}\ket{1},
+  \qquad
+  U_f\ket{101}\ket{1} = \ket{101}\ket{0}.
+\]
+En cambio, con $x = 111$ la primera $X$ cambia $q_1$ de $1$ a $0$, la $X$
+multicontrolada no actúa y $U_f\ket{111}\ket{0} = \ket{111}\ket{0}$. En el
+código, la función \texttt{construir\_oraculo(n, w)} arma este circuito y
+lo devuelve como una sola puerta con la etiqueta \texttt{U\_f}, y se
+verificó que cumple~\eqref{eq:uf} para todas las $w$, todas las $x$ y los
+dos valores de $b$ con $n = 3$. Hay que tener en cuenta que Qiskit escribe
+las etiquetas de los estados de $q_n$ a $q_0$, de modo que
+$\ket{x}\ket{b}$ corresponde a la etiqueta $b\,x_{n-1} \cdots x_1 x_0$.
+
+\subsection*{Acción sobre una superposición}
+
+Una puerta cuántica es lineal, así que queda determinada por lo que hace
+sobre los estados de la base y actúa término a término sobre una
+combinación de ellos. Si los qubits de la bóveda están en una
+superposición $\sum_x \alpha_x \ket{x}$ y el qubit de respuesta está en
+$\ket{0}$, entonces
+\[
+  U_f \Bigl( \sum_{x} \alpha_x \ket{x}\ket{0} \Bigr)
+  = \sum_{x} \alpha_x \ket{x}\ket{f(x)}
+  = \sum_{x \neq w} \alpha_x \ket{x}\ket{0} \; + \; \alpha_w \ket{w}\ket{1}.
+\]
+Con una sola consulta, la respuesta de cada bóveda queda escrita en su
+propio término. Sin embargo, esto no resuelve el problema, porque al medir
+se obtiene un solo término, y el término de la gema sale con probabilidad
+$\abs{\alpha_w}^2$, la misma que tenía antes de la consulta.
+
+\subsection*{El qubit de respuesta en $\ket{-}$}
+
+El algoritmo de Grover no usa el qubit de respuesta en $\ket{0}$ sino en
+el estado
+\[
+  \ket{-} = \frac{1}{\sqrt{2}} \bigl( \ket{0} - \ket{1} \bigr).
+\]
+Este estado tiene la propiedad de que la compuerta $X$ solo le cambia el
+signo:
+\[
+  X\ket{-} = \frac{1}{\sqrt{2}} \bigl( \ket{1} - \ket{0} \bigr) = -\ket{-}.
+\]
+Para ver qué hace $U_f$ en este caso, se escribe
+$\ket{x}\ket{-} = \frac{1}{\sqrt{2}} \bigl( \ket{x}\ket{0} - \ket{x}\ket{1} \bigr)$
+y se aplica~\eqref{eq:uf} a cada término. Si $x \neq w$, entonces
+$f(x) = 0$ y ningún término cambia, así que
+$U_f\ket{x}\ket{-} = \ket{x}\ket{-}$. Si $x = w$, entonces $f(x) = 1$ y los
+dos términos intercambian su qubit de respuesta:
+\[
+  U_f\ket{w}\ket{-}
+  = \frac{1}{\sqrt{2}} \bigl( \ket{w}\ket{1} - \ket{w}\ket{0} \bigr)
+  = -\ket{w}\ket{-}.
+\]
+Los dos casos se resumen en una sola fórmula,
+\begin{equation}\label{eq:fase}
+  U_f\ket{x}\ket{-} = (-1)^{f(x)} \ket{x}\ket{-}.
+\end{equation}
+La ecuación~\eqref{eq:fase},
+$U_f\ket{x}\ket{-} = (-1)^{f(x)}\ket{x}\ket{-}$, dice que con el qubit de
+respuesta en $\ket{-}$ la consulta no cambia ese qubit, y que el único
+efecto es multiplicar el estado $\ket{x}$ de la bóveda por $(-1)^{f(x)}$.
+Esa es exactamente la acción del oráculo de fase $O_f$ de la
+Sección~\ref{sec:problema}, $O_f\ket{x} = (-1)^{f(x)}\ket{x}$. Por
+linealidad, para cualquier estado $\ket{\psi}$ de los qubits de la bóveda
+se cumple
+\[
+  U_f \bigl( \ket{\psi}\ket{-} \bigr) = \bigl( O_f\ket{\psi} \bigr)\ket{-}.
+\]
+De esta manera, el oráculo de fase se obtiene con una sola aplicación de
+la puerta $U_f$, es decir, con una sola consulta. Además, la
+fórmula~\eqref{eq:fase} solo usa la acción de $U_f$ sobre la base, de modo
+que vale para cualquier puerta que cumpla~\eqref{eq:uf}, sin importar cómo
+esté construida por dentro. Por eso el algoritmo puede usar la puerta como
+una caja negra, sin conocer $w$.
+
+En cuanto al costo, la $X$ multicontrolada no es una compuerta que los
+computadores cuánticos actuales ejecuten directamente: antes de correr el
+circuito hay que descomponerla en compuertas de uno y dos qubits, y el
+número de compuertas que resulta crece con $n$. Este punto se retoma en la
+Sección~\ref{sec:limitaciones}.
