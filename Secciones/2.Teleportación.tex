@@ -49,6 +49,28 @@ El primer qubit entra en el estado $\ket{\phi} = \alpha \ket{0} + \beta \ket{1}$
 En la línea punteada el registro se encuentra en el estado $\rho_C$ del punto 1(c). A partir de su descomposición, aplique las puertas restantes y compruebe que la salida es $\ket{00}_{12} \ket{\phi}_3$.
 \end{enunciado}
 
+% Circuito después de la línea punteada, para seguir los estados.
+% Uso: \circuitoTele{color CNOT}{color CZ}{color H}{x del corte}{etiqueta}
+% La puerta que se aplica va en color, las ya aplicadas en negro y las
+% que faltan en gris. La línea punteada marca dónde está el estado.
+\newcommand{\circuitoTele}[5]{%
+\begin{tikzpicture}[circuito]
+  \draw (0,1.6) -- (4.8,1.6);
+  \draw (0,0.8) -- (4.8,0.8);
+  \draw (0,0)   -- (4.8,0);
+  \node[left] at (0,1.6) {$q_1$};
+  \node[left] at (0,0.8) {$q_2$};
+  \node[left] at (0,0)   {$q_3$};
+  \begin{scope}[color=#1] \compuertaCNOT{1.2}{0.8}{0} \end{scope}
+  \begin{scope}[color=#2] \compuertaCZ{2.4}{1.6}{0} \end{scope}
+  \begin{scope}[color=#3] \compuerta{3.6}{1.6}{H} \compuerta{3.6}{0.8}{H} \end{scope}
+  \draw[dashed, thick] (#4,-0.4) -- (#4,2.0);
+  \node[above] at (#4,2.0) {$#5$};
+\end{tikzpicture}}
+\newcommand{\pCNOT}[1]{\textcolor{RoyalBlue}{#1}}
+\newcommand{\pCZ}[1]{\textcolor{Plum}{#1}}
+\newcommand{\pH}[1]{\textcolor{verdeOscuroUN}{#1}}
+
 Una puerta es una matriz unitaria $U$ que transforma una matriz de densidad $\rho$ en $U \rho U^\dagger$, donde $U^\dagger$ es la adjunta de $U$, es decir, su transpuesta conjugada. En el punto 1(c) se obtuvo la descomposición $\rho_C = \ketbra{\psi_C}{\psi_C}$, con un solo proyector, de modo que después de aplicar $U$ el estado es
 \[
 U \rho_C U^\dagger = U \ketbra{\psi_C}{\psi_C} U^\dagger = \left( U \ket{\psi_C} \right) \left( U \ket{\psi_C} \right)^\dagger,
@@ -57,19 +79,34 @@ que es el proyector sobre el ket $U \ket{\psi_C}$. Basta entonces aplicar las pu
 \[
 \ket{\psi_C} = \frac{1}{2} \left( \alpha \ket{000} + \beta \ket{001} + \beta \ket{010} + \alpha \ket{011} + \alpha \ket{100} - \beta \ket{101} - \beta \ket{110} + \alpha \ket{111} \right).
 \]
+Después de la línea punteada quedan tres pasos: una CNOT con control $q_2$ y objetivo $q_3$, una $Z$ controlada con control $q_1$ que actúa sobre $q_3$, y una Hadamard en $q_1$ junto con otra en $q_2$. En las figuras siguientes la puerta que se aplica en cada momento aparece en color, las que ya se aplicaron en negro y las que faltan en gris; la línea punteada marca el punto del circuito en el que se encuentra el estado que se escribe a continuación. En las ecuaciones, los términos que cambian llevan el color de la puerta que los modifica.
+
+En la línea punteada del enunciado el registro está en $\ket{\psi_C}$:
+\begin{center}
+\circuitoTele{gray!60}{gray!60}{gray!60}{0.4}{\ket{\psi_C}}
+\end{center}
 Para seguir el efecto de las puertas conviene agrupar los ocho términos según los dos primeros qubits:
 \[
 \ket{\psi_C} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \beta \ket{0} + \alpha \ket{1} \right) + \ket{10} \left( \alpha \ket{0} - \beta \ket{1} \right) + \ket{11} \left( -\beta \ket{0} + \alpha \ket{1} \right) \Big].
 \]
-En cada término, el primer ket corresponde a los qubits $q_1 q_2$ y el paréntesis corresponde al qubit $q_3$. Después de la línea punteada quedan tres pasos: una CNOT con control $q_2$ y objetivo $q_3$, una $Z$ controlada con control $q_1$ que actúa sobre $q_3$, y una Hadamard en $q_1$ junto con otra en $q_2$.
+En cada término, el primer ket corresponde a los qubits $q_1 q_2$ y el paréntesis corresponde al qubit $q_3$.
 
-La CNOT con control $q_2$ y objetivo $q_3$ deja iguales los kets con $q_2 = 0$ e intercambia $\ket{0}$ y $\ket{1}$ en el tercer qubit cuando $q_2 = 1$. Solo cambian los términos que empiezan por $\ket{01}$ y por $\ket{11}$, y el estado pasa a ser
+La primera puerta es la \pCNOT{CNOT} con control $q_2$ y objetivo $q_3$:
+\begin{center}
+\circuitoTele{RoyalBlue}{gray!60}{gray!60}{1.8}{\ket{\psi_1}}
+\end{center}
+Esta puerta deja iguales los kets con $q_2 = 0$ e intercambia $\ket{0}$ y $\ket{1}$ en el tercer qubit cuando $q_2 = 1$. Solo cambian los términos que empiezan por $\ket{01}$ y por $\ket{11}$, y el estado pasa a ser
 \[
-\ket{\psi_1} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{10} \left( \alpha \ket{0} - \beta \ket{1} \right) + \ket{11} \left( \alpha \ket{0} - \beta \ket{1} \right) \Big].
+\ket{\psi_1} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \pCNOT{\ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right)} + \ket{10} \left( \alpha \ket{0} - \beta \ket{1} \right) + \pCNOT{\ket{11} \left( \alpha \ket{0} - \beta \ket{1} \right)} \Big].
 \]
-La $Z$ controlada deja iguales los kets con $q_1 = 0$ y, cuando $q_1 = 1$, aplica $Z$ al tercer qubit, es decir, no modifica $\ket{0}$ y cambia el signo de $\ket{1}$. Solo cambian los términos que empiezan por $\ket{10}$ y por $\ket{11}$:
+
+La segunda puerta es la \pCZ{$Z$ controlada}, con control $q_1$ y la caja $Z$ en $q_3$:
+\begin{center}
+\circuitoTele{black}{Plum}{gray!60}{3.0}{\ket{\psi_2}}
+\end{center}
+Esta puerta deja iguales los kets con $q_1 = 0$ y, cuando $q_1 = 1$, aplica $Z$ al tercer qubit, es decir, no modifica $\ket{0}$ y cambia el signo de $\ket{1}$. Solo cambian los términos que empiezan por $\ket{10}$ y por $\ket{11}$:
 \[
-\ket{\psi_2} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{10} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{11} \left( \alpha \ket{0} + \beta \ket{1} \right) \Big].
+\ket{\psi_2} = \frac{1}{2} \Big[ \ket{00} \left( \alpha \ket{0} + \beta \ket{1} \right) + \ket{01} \left( \alpha \ket{0} + \beta \ket{1} \right) + \pCZ{\ket{10} \left( \alpha \ket{0} + \beta \ket{1} \right)} + \pCZ{\ket{11} \left( \alpha \ket{0} + \beta \ket{1} \right)} \Big].
 \]
 Los cuatro términos tienen ahora el mismo estado en el tercer qubit, que es $\ket{\phi} = \alpha \ket{0} + \beta \ket{1}$, y se puede sacar como factor común:
 \[
@@ -77,13 +114,17 @@ Los cuatro términos tienen ahora el mismo estado en el tercer qubit, que es $\k
 \qquad \text{con } \ket{+} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right).
 \]
 
-Por último, como $H \ket{0} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right)$ y $H \ket{1} = \frac{1}{\sqrt{2}} \left( \ket{0} - \ket{1} \right)$, la Hadamard lleva $\ket{+}$ a $\ket{0}$:
+Por último se aplican las dos \pH{Hadamard}, en $q_1$ y en $q_2$:
+\begin{center}
+\circuitoTele{black}{black}{verdeOscuroUN}{4.4}{\ket{\psi_3}}
+\end{center}
+Como $H \ket{0} = \frac{1}{\sqrt{2}} \left( \ket{0} + \ket{1} \right)$ y $H \ket{1} = \frac{1}{\sqrt{2}} \left( \ket{0} - \ket{1} \right)$, la Hadamard lleva $\ket{+}$ a $\ket{0}$:
 \[
 H \ket{+} = \frac{1}{\sqrt{2}} \left( H \ket{0} + H \ket{1} \right) = \frac{1}{2} \Big[ \left( \ket{0} + \ket{1} \right) + \left( \ket{0} - \ket{1} \right) \Big] = \ket{0}.
 \]
 Al aplicar $H$ en $q_1$ y en $q_2$ se obtiene
 \[
-\ket{\psi_3} = \left( H \ket{+} \right) \left( H \ket{+} \right) \ket{\phi} = \ket{0} \ket{0} \ket{\phi} = \ket{00}_{12} \ket{\phi}_3.
+\ket{\psi_3} = \left( \pH{H} \ket{+} \right) \left( \pH{H} \ket{+} \right) \ket{\phi} = \pH{\ket{0} \ket{0}} \ket{\phi} = \ket{00}_{12} \ket{\phi}_3.
 \]
 La salida del circuito es entonces el estado puro $\ketbra{\psi_3}{\psi_3}$, con $\ket{\psi_3} = \ket{00}_{12} \ket{\phi}_3$, como se quería comprobar. El estado $\ket{\phi}$ que entró por $q_1$ sale por $q_3$, y los qubits $q_1$ y $q_2$ terminan en $\ket{00}$, sin información sobre $\alpha$ ni sobre $\beta$.
 
