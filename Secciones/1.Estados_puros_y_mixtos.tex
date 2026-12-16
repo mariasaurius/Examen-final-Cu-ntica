@@ -96,13 +96,57 @@ Las entradas de $\rho_C$ son productos de $\alpha$, $\beta$ y sus conjugados, po
 \[
 p = \alpha \overline{\alpha}, \qquad r = \alpha \overline{\beta}, \qquad \bar{r} = \beta \overline{\alpha}, \qquad q = \beta \overline{\beta}.
 \]
-Con esto, la primera fila de la matriz del enunciado, sin el factor $\frac{1}{4}$, es $\alpha$ multiplicado por el vector fila
+Con esto se puede ver, paso a paso, que la matriz tiene rango uno. Se llama $M$ a la matriz del enunciado sin el factor $\frac{1}{4}$, de modo que $\rho_C = \frac{1}{4} M$.
+
+\newcommand{\filaA}[1]{\textcolor{verdeOscuroUN}{#1}}
+\newcommand{\filaB}[1]{\textcolor{RoyalBlue}{#1}}
+\newcommand{\filaC}[1]{\textcolor{Plum}{#1}}
+
+\textbf{Paso 1: agrupar las filas iguales.} En $M$ solo aparecen tres filas distintas, que se marcan con tres colores:
 \[
+M =
+\begin{pmatrix}
+\filaA{p} & \filaA{r} & \filaA{r} & \filaA{p} & \filaA{p} & \filaA{-r} & \filaA{-r} & \filaA{p} \\
+\filaB{\bar{r}} & \filaB{q} & \filaB{q} & \filaB{\bar{r}} & \filaB{\bar{r}} & \filaB{-q} & \filaB{-q} & \filaB{\bar{r}} \\
+\filaB{\bar{r}} & \filaB{q} & \filaB{q} & \filaB{\bar{r}} & \filaB{\bar{r}} & \filaB{-q} & \filaB{-q} & \filaB{\bar{r}} \\
+\filaA{p} & \filaA{r} & \filaA{r} & \filaA{p} & \filaA{p} & \filaA{-r} & \filaA{-r} & \filaA{p} \\
+\filaA{p} & \filaA{r} & \filaA{r} & \filaA{p} & \filaA{p} & \filaA{-r} & \filaA{-r} & \filaA{p} \\
+\filaC{-\bar{r}} & \filaC{-q} & \filaC{-q} & \filaC{-\bar{r}} & \filaC{-\bar{r}} & \filaC{q} & \filaC{q} & \filaC{-\bar{r}} \\
+\filaC{-\bar{r}} & \filaC{-q} & \filaC{-q} & \filaC{-\bar{r}} & \filaC{-\bar{r}} & \filaC{q} & \filaC{q} & \filaC{-\bar{r}} \\
+\filaA{p} & \filaA{r} & \filaA{r} & \filaA{p} & \filaA{p} & \filaA{-r} & \filaA{-r} & \filaA{p}
+\end{pmatrix}.
+\]
+La fila \filaA{verde} ocupa las posiciones primera, cuarta, quinta y octava; la fila \filaB{azul}, la segunda y la tercera, y la fila \filaC{morada}, la sexta y la séptima.
+
+\textbf{Paso 2: comparar la fila morada con la azul.} Cada entrada de la fila \filaC{morada} es la entrada correspondiente de la fila \filaB{azul} con el signo cambiado, de modo que la fila morada es $-1$ multiplicado por la fila azul. Solo falta comparar la fila verde con la azul.
+
+\textbf{Paso 3: escribir cada fila como un número multiplicado por un mismo vector.} Al reemplazar $p$, $q$, $r$ y $\bar{r}$ por los productos anteriores, en todas las entradas de la fila verde aparece el factor $\alpha$ y en todas las de la fila azul aparece el factor $\beta$. Lo que queda al sacar ese factor es, en los dos casos, el mismo vector fila
+\[
+w =
 \begin{pmatrix}
 \overline{\alpha} & \overline{\beta} & \overline{\beta} & \overline{\alpha} & \overline{\alpha} & -\overline{\beta} & -\overline{\beta} & \overline{\alpha}
-\end{pmatrix},
+\end{pmatrix}.
 \]
-y la segunda fila es $\beta$ multiplicado por ese mismo vector fila. Las demás filas repiten estas dos: la cuarta, la quinta y la octava son iguales a la primera; la tercera es igual a la segunda, y la sexta y la séptima son la segunda con el signo cambiado, es decir, $-\beta$ multiplicado por el vector fila. Todas las filas son múltiplos de un mismo vector fila y no todas son nulas, porque $\alpha$ y $\beta$ no se anulan a la vez, de modo que la matriz tiene rango uno. Sean $c_1, \dots, c_8$ los factores de las ocho filas, es decir, los números $\alpha, \beta, \beta, \alpha, \alpha, -\beta, -\beta, \alpha$ en ese orden. El vector fila está formado por los conjugados de esos mismos números, $\overline{c_1}, \dots, \overline{c_8}$, y por eso la entrada de la fila $i$ y la columna $j$ de $\rho_C$ es
+En efecto,
+\begin{align*}
+\text{fila \filaA{verde}} &= \begin{pmatrix} \filaA{\alpha} \overline{\alpha} & \filaA{\alpha} \overline{\beta} & \filaA{\alpha} \overline{\beta} & \filaA{\alpha} \overline{\alpha} & \filaA{\alpha} \overline{\alpha} & -\filaA{\alpha} \overline{\beta} & -\filaA{\alpha} \overline{\beta} & \filaA{\alpha} \overline{\alpha} \end{pmatrix} = \filaA{\alpha}\, w, \\
+\text{fila \filaB{azul}} &= \begin{pmatrix} \filaB{\beta} \overline{\alpha} & \filaB{\beta} \overline{\beta} & \filaB{\beta} \overline{\beta} & \filaB{\beta} \overline{\alpha} & \filaB{\beta} \overline{\alpha} & -\filaB{\beta} \overline{\beta} & -\filaB{\beta} \overline{\beta} & \filaB{\beta} \overline{\alpha} \end{pmatrix} = \filaB{\beta}\, w, \\
+\text{fila \filaC{morada}} &= -\,\text{fila azul} = \filaC{-\beta}\, w.
+\end{align*}
+
+\textbf{Paso 4: concluir.} Las ocho filas de $M$ son múltiplos del mismo vector $w$, con los factores que indica cada color:
+\[
+M =
+\begin{pmatrix}
+\filaA{\alpha} \\ \filaB{\beta} \\ \filaB{\beta} \\ \filaA{\alpha} \\ \filaA{\alpha} \\ \filaC{-\beta} \\ \filaC{-\beta} \\ \filaA{\alpha}
+\end{pmatrix}
+\begin{pmatrix}
+\overline{\alpha} & \overline{\beta} & \overline{\beta} & \overline{\alpha} & \overline{\alpha} & -\overline{\beta} & -\overline{\beta} & \overline{\alpha}
+\end{pmatrix}.
+\]
+Como todas las filas son múltiplos de un mismo vector fila y no todas son nulas, porque $\alpha$ y $\beta$ no se anulan a la vez, la matriz tiene una sola fila linealmente independiente, es decir, tiene rango uno.
+
+Sean $c_1, \dots, c_8$ los factores de las ocho filas, es decir, los números $\alpha, \beta, \beta, \alpha, \alpha, -\beta, -\beta, \alpha$ en ese orden. El vector fila $w$ está formado por los conjugados de esos mismos números, $\overline{c_1}, \dots, \overline{c_8}$, y por eso la entrada de la fila $i$ y la columna $j$ de $\rho_C$ es
 \[
 \frac{1}{4}\, c_i\, \overline{c_j} = \frac{c_i}{2} \cdot \frac{\overline{c_j}}{2}.
 \]
