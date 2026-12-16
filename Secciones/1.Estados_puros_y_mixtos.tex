@@ -96,13 +96,13 @@ Las entradas de $\rho_C$ son productos de $\alpha$, $\beta$ y sus conjugados, po
 \[
 p = \alpha \overline{\alpha}, \qquad r = \alpha \overline{\beta}, \qquad \bar{r} = \beta \overline{\alpha}, \qquad q = \beta \overline{\beta}.
 \]
-Con esto se puede ver, paso a paso, que la matriz tiene rango uno. Se llama $M$ a la matriz del enunciado sin el factor $\frac{1}{4}$, de modo que $\rho_C = \frac{1}{4} M$.
+Con esto se puede ver que la matriz tiene rango uno. Se llama $M$ a la matriz del enunciado sin el factor $\frac{1}{4}$, de modo que $\rho_C = \frac{1}{4} M$.
 
 \newcommand{\filaA}[1]{\textcolor{verdeOscuroUN}{#1}}
 \newcommand{\filaB}[1]{\textcolor{RoyalBlue}{#1}}
 \newcommand{\filaC}[1]{\textcolor{Plum}{#1}}
 
-\textbf{Paso 1: agrupar las filas iguales.} En $M$ solo aparecen tres filas distintas, que se marcan con tres colores:
+En $M$ solo aparecen tres filas distintas, que se marcan con tres colores:
 \[
 M =
 \begin{pmatrix}
@@ -116,11 +116,9 @@ M =
 \filaA{p} & \filaA{r} & \filaA{r} & \filaA{p} & \filaA{p} & \filaA{-r} & \filaA{-r} & \filaA{p}
 \end{pmatrix}.
 \]
-La fila \filaA{verde} ocupa las posiciones primera, cuarta, quinta y octava; la fila \filaB{azul}, la segunda y la tercera, y la fila \filaC{morada}, la sexta y la séptima.
+La fila \filaA{verde} ocupa las posiciones primera, cuarta, quinta y octava; la fila \filaB{azul}, la segunda y la tercera, y la fila \filaC{morada}, la sexta y la séptima. Cada entrada de la fila \filaC{morada} es la entrada correspondiente de la fila \filaB{azul} con el signo cambiado, de modo que la fila morada es $-1$ multiplicado por la fila azul.
 
-\textbf{Paso 2: comparar la fila morada con la azul.} Cada entrada de la fila \filaC{morada} es la entrada correspondiente de la fila \filaB{azul} con el signo cambiado, de modo que la fila morada es $-1$ multiplicado por la fila azul. Solo falta comparar la fila verde con la azul.
-
-\textbf{Paso 3: escribir cada fila como un número multiplicado por un mismo vector.} Al reemplazar $p$, $q$, $r$ y $\bar{r}$ por los productos anteriores, en todas las entradas de la fila verde aparece el factor $\alpha$ y en todas las de la fila azul aparece el factor $\beta$. Lo que queda al sacar ese factor es, en los dos casos, el mismo vector fila
+Al reemplazar $p$, $q$, $r$ y $\bar{r}$ por los productos anteriores, en todas las entradas de la fila verde aparece el factor $\alpha$ y en todas las de la fila azul aparece el factor $\beta$. Lo que queda al sacar ese factor es, en los dos casos, el mismo vector fila
 \[
 w =
 \begin{pmatrix}
@@ -134,9 +132,20 @@ En efecto,
 \text{fila \filaC{morada}} &= -\,\text{fila azul} = \filaC{-\beta}\, w.
 \end{align*}
 
-\textbf{Paso 4: concluir.} Las ocho filas de $M$ son múltiplos del mismo vector $w$, con los factores que indica cada color:
+Las ocho filas de $M$ son, entonces, múltiplos del mismo vector fila $w$. Se llama $c$ al vector columna formado por los factores de las ocho filas, en orden, y $c_1, \dots, c_8$ a sus coordenadas:
 \[
-M =
+c =
+\begin{pmatrix}
+c_1 \\ c_2 \\ c_3 \\ c_4 \\ c_5 \\ c_6 \\ c_7 \\ c_8
+\end{pmatrix}
+=
+\begin{pmatrix}
+\filaA{\alpha} \\ \filaB{\beta} \\ \filaB{\beta} \\ \filaA{\alpha} \\ \filaA{\alpha} \\ \filaC{-\beta} \\ \filaC{-\beta} \\ \filaA{\alpha}
+\end{pmatrix}.
+\]
+Si $\overline{c}^{\,T}$ denota el vector fila que se obtiene al conjugar cada coordenada de $c$ y escribirlas en fila, el vector $w$ es justamente $\overline{c}^{\,T} = \begin{pmatrix} \overline{c_1} & \cdots & \overline{c_8} \end{pmatrix}$. Como la fila $i$ de $M$ es $c_i\, w$, la matriz $M$ es el producto de la columna $c$ por la fila $\overline{c}^{\,T}$:
+\[
+M = c\, \overline{c}^{\,T} =
 \begin{pmatrix}
 \filaA{\alpha} \\ \filaB{\beta} \\ \filaB{\beta} \\ \filaA{\alpha} \\ \filaA{\alpha} \\ \filaC{-\beta} \\ \filaC{-\beta} \\ \filaA{\alpha}
 \end{pmatrix}
@@ -146,19 +155,31 @@ M =
 \]
 Como todas las filas son múltiplos de un mismo vector fila y no todas son nulas, porque $\alpha$ y $\beta$ no se anulan a la vez, la matriz tiene una sola fila linealmente independiente, es decir, tiene rango uno.
 
-Sean $c_1, \dots, c_8$ los factores de las ocho filas, es decir, los números $\alpha, \beta, \beta, \alpha, \alpha, -\beta, -\beta, \alpha$ en ese orden. El vector fila $w$ está formado por los conjugados de esos mismos números, $\overline{c_1}, \dots, \overline{c_8}$, y por eso la entrada de la fila $i$ y la columna $j$ de $\rho_C$ es
+La entrada de la fila $i$ y la columna $j$ del producto $c\, \overline{c}^{\,T}$ es $c_i \overline{c_j}$, así que la de $\rho_C = \frac{1}{4} M$ es
 \[
 \frac{1}{4}\, c_i\, \overline{c_j} = \frac{c_i}{2} \cdot \frac{\overline{c_j}}{2}.
 \]
-Esta es la forma $\psi_i \overline{\psi_j}$ de las entradas de un proyector, con coordenadas $\psi_i = \frac{c_i}{2}$. Se define entonces
+Esta es la forma $\psi_i \overline{\psi_j}$ de las entradas de un proyector, con coordenadas $\psi_i = \frac{c_i}{2}$. Se define entonces el ket $\ket{\psi_C} = \frac{1}{2} c$, cuya coordenada $i$ acompaña al ket número $i$ de la base en orden lexicográfico:
 \[
-\ket{\psi_C} = \frac{1}{2} \left( \alpha \ket{000} + \beta \ket{001} + \beta \ket{010} + \alpha \ket{011} + \alpha \ket{100} - \beta \ket{101} - \beta \ket{110} + \alpha \ket{111} \right).
+\ket{\psi_C} = \frac{1}{2}
+\begin{pmatrix}
+\alpha \\ \beta \\ \beta \\ \alpha \\ \alpha \\ -\beta \\ -\beta \\ \alpha
+\end{pmatrix}
+= \frac{1}{2} \left( \alpha \ket{000} + \beta \ket{001} + \beta \ket{010} + \alpha \ket{011} + \alpha \ket{100} - \beta \ket{101} - \beta \ket{110} + \alpha \ket{111} \right).
 \]
+Su bra es el vector fila con las coordenadas conjugadas,
+\[
+\bra{\psi_C} = \frac{1}{2}\, \overline{c}^{\,T} = \frac{1}{2}
+\begin{pmatrix}
+\overline{\alpha} & \overline{\beta} & \overline{\beta} & \overline{\alpha} & \overline{\alpha} & -\overline{\beta} & -\overline{\beta} & \overline{\alpha}
+\end{pmatrix},
+\]
+y el proyector es el producto de la columna $\ket{\psi_C}$ por la fila $\bra{\psi_C}$:
+\[
+\ketbra{\psi_C}{\psi_C} = \left( \frac{1}{2}\, c \right) \left( \frac{1}{2}\, \overline{c}^{\,T} \right) = \frac{1}{4}\, c\, \overline{c}^{\,T} = \frac{1}{4} M = \rho_C.
+\]
+Por ejemplo, la entrada de la primera fila y la segunda columna es $\frac{\alpha}{2} \cdot \frac{\overline{\beta}}{2} = \frac{r}{4}$; la de la segunda fila y la segunda columna es $\frac{\beta}{2} \cdot \frac{\overline{\beta}}{2} = \frac{q}{4}$; la de la segunda fila y la sexta columna es $\frac{\beta}{2} \cdot \left( -\frac{\overline{\beta}}{2} \right) = -\frac{q}{4}$, y la de la sexta fila y la primera columna es $\left( -\frac{\beta}{2} \right) \cdot \frac{\overline{\alpha}}{2} = -\frac{\bar{r}}{4}$, que son las entradas correspondientes de $\rho_C$.
 
-La coordenada $i$ de $\ket{\psi_C}$ es $\frac{c_i}{2}$. La entrada de la fila $i$ y la columna $j$ de $\ketbra{\psi_C}{\psi_C}$ es el producto de la coordenada $i$ por el conjugado de la coordenada $j$, es decir, $\frac{c_i}{2} \cdot \frac{\overline{c_j}}{2}$, que es la entrada correspondiente de $\rho_C$. Por ejemplo, la entrada de la primera fila y la segunda columna es $\frac{\alpha}{2} \cdot \frac{\overline{\beta}}{2} = \frac{r}{4}$; la de la segunda fila y la segunda columna es $\frac{\beta}{2} \cdot \frac{\overline{\beta}}{2} = \frac{q}{4}$; la de la segunda fila y la sexta columna es $\frac{\beta}{2} \cdot \left( -\frac{\overline{\beta}}{2} \right) = -\frac{q}{4}$, y la de la sexta fila y la primera columna es $\left( -\frac{\beta}{2} \right) \cdot \frac{\overline{\alpha}}{2} = -\frac{\bar{r}}{4}$. Como esto vale para todas las parejas $i, j$, las $64$ entradas coinciden y
-\[
-\rho_C = \ketbra{\psi_C}{\psi_C}.
-\]
 El ket está normalizado, porque cuatro de sus coordenadas tienen módulo $\frac{|\alpha|}{2}$ y las otras cuatro tienen módulo $\frac{|\beta|}{2}$:
 \[
 \braket{\psi_C}{\psi_C} = \frac{1}{4} \left( 4 |\alpha|^2 + 4 |\beta|^2 \right) = |\alpha|^2 + |\beta|^2 = 1.
